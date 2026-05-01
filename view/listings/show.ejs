@@ -1,0 +1,28 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="show-page">
+    <div class="show-card">
+        <h2 class="show-heading">Listing Details</h2>
+
+        <img
+            src="<%= listing.image?.url || 'https://via.placeholder.com/800x500?text=No+Image' %>"
+            class="show-image"
+            alt="<%= listing.title %>"
+        >
+
+        <div class="show-content">
+            <h3 class="show-title"><%= listing.title %></h3>
+            <p class="show-description"><%= listing.description %></p>
+            <p class="show-price">&#8377;<%= listing.price.toLocaleString("en-IN") %></p>
+            <p class="show-meta"><%= listing.location %></p>
+            <p class="show-meta"><%= listing.country %></p>
+        </div>
+
+        <div class="show-actions">
+            <a href="/listings/<%= listing._id %>/edit" class="btn show-edit-btn">Edit</a>
+            <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE" class="show-delete-form">
+                <button class="btn btn-dark show-delete-btn">Delete</button>
+            </form>
+        </div>
+    </div>
+</div>
